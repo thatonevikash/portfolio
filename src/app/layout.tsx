@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "create-next-mui",
-  description: "The fastest way to scaffold Nextjs + MUI",
+  title: "thatonevikash",
+  description: "I build the tools I wish already existed.",
 };
 
 export default function RootLayout({
