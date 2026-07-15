@@ -558,7 +558,7 @@ export function HomeView() {
                 </ButtonBase>
                 <ButtonBase
                   component={RouterLink}
-                  href="#projects"
+                  href="/blog"
                   sx={{
                     px: 2.5,
                     py: 1.2,
@@ -572,7 +572,7 @@ export function HomeView() {
                     "&:hover": { borderColor: COLOR.amber },
                   }}
                 >
-                  See the work
+                  Read blogs
                 </ButtonBase>
               </Stack>
             </Stack>
