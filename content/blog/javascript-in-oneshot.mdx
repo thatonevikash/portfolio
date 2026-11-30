@@ -1,0 +1,563 @@
+---
+title: JavaScript in OneShot
+description: JavaScript is widely used language of the modern tech era and involved in every domain.
+author: thatonevikash
+date: 2024-11-14
+tags: ["JavaScript","Fundamentals"]
+category: Fundamentals
+---
+
+
+## Overview
+
+> Hello, You're going to read `JS-In-OneShot`
+
+And apart from the origin of `JavaScript` and its evolution.
+
+In this post, I'd share the core of `JavaScript`. So that you can start building things that truly matter.
+
+---
+
+## JavaScript ( Core )
+
+In any programming langauge **the first thing we do that is printing an output**, whether its `C++` , `Java` or `Python`.
+
+In `JavaScript`, `console` is a `namespace` provides such `function`s.
+
+```js
+console.log("Hello World!");
+```
+
+<Callout title="Know" type="idea">
+`log` is a `function` to print a value ( values ).
+
+```js
+console.log("Hello", "World!", "Dev");
+```
+
+`console` provides more functions as `warn` | `table` | `error` etc.
+
+To setup environment you can checkout the link
+[Learn more](/blog/how-to-start-with-javascript)
+
+Here is the breakdown of `log`.
+
+```ts
+log(...args: any[])
+```
+
+Don't worry if the above statement make you confused!
+
+This syntax is related to `TypeScript`. Yes! You spelled it right.
+
+`TypeScript` is not another language it is an evolution of `JavaScript` to provide Safty Net in `JavaScript` via `types` | `interfaces`.
+
+</Callout>
+
+### Variables in `JavaScript`
+
+> variables are like container to store data.
+
+We've multiple ways to declare a variable in `JavaScript`.
+
+```js
+/**
+ * Before ES6 there is only 'var' keyword
+ * to declare a variable in JavaScript
+ */
+
+var foo;
+
+/**
+ * Or you can go straight
+ */
+
+foo = "JavaScript";
+
+/**
+ * In modern JavaScript,
+ * avoid using these ways of declaring
+ */
+```
+
+```js
+/**
+ * After ES6 there are three keyword as ( let, const, var )
+ * to declare a variable in JavaScript
+ */
+
+let foo;
+const bar = "foo";
+```
+
+The differences between `let`, `const` and `var`.
+
+| keyword | mutable | scope  |
+| :------ | :------ | :----- |
+| `var`   | Yes     | global |
+| `let`   | Yes     | block  |
+| `const` | No      | block  |
+
+#### What is `global` and `block` scope
+
+Instead of explaining the scope in textual mode, I'd like to show quick snippets so that you can grasp more easily.
+
+```js
+/**
+ * variable declaring with 'var' keyword
+ */
+
+var foo;
+
+console.log(foo); // undefined  // [!code highlight]
+
+/**
+ * after declaration we can assign some values later
+ */
+
+foo = "I am value.";
+
+console.log(foo); // I am value.  // [!code highlight]
+
+/**
+ * 'var' declares a variable in global scope
+ */
+
+console.log(bar); // undefined // [!code highlight]
+
+var bar = "some value";
+
+console.log(bar); // some value // [!code highlight]
+```
+
+<Callout title="Note">
+Here is the gotch,<br />`var` keyword uses the global scope, which mean
+once you declare a variable it can be accessible before the variable
+get initialized, and breaks the principal of `abstraction`.
+
+In simple terms no boundary for the variable
+
+</Callout>
+
+```js
+/*
+ * examples of block scope
+ */
+
+{
+  // block scope of function
+}
+
+if (true) {
+  // block scope of condition
+}
+
+for (var i = 0; i < 10; i++) {
+  // block scope of loop
+}
+```
+
+`var` doesn't obey block scope
+
+```js
+if (true) {
+  var foo = "I am value";
+}
+
+console.log(foo); // I am value // [!code highlight]
+```
+
+`let` or `const` obey block scope
+
+```js
+if (true) {
+  let foo = "I am value too";
+}
+
+console.log(foo); // Uncaught ReferenceError // [!code highlight]
+```
+
+#### Comments
+
+Like another programming languages, In JavaScript we write comments.
+
+```js
+// Single line comment
+
+/*
+ * Multi-line
+ * comment
+ */
+```
+
+<Callout title="Know" type="idea">
+  If you are using a code editor like `vscode`, then you can comment lines very
+  efficiently
+  <br /> Select the lines and hit `ctrl` + `/` ( `cmd` + `/` )
+</Callout>
+
+### Data types
+
+In other programming languages like `C#` and `C++`, there is a most important concept of **Call by Value** and **Call by Reference**.
+
+In the very top level data types are classified based on how the data value will be stored in memory, and how they can be accessed by the user.
+
+Here we have two category - `Primitive` ( Call by value ) and `Reference` | Non-primitive ( Call by reference )
+
+**Call by value**: A copy of original value to be passed.<br/>
+**Call by reference**: Original value to be passed.
+
+#### Primitive data types
+
+- `number` ( 198, 143, 1.45 ), Range 2^53 - 1
+- `bigint` ( 198n ), trading, stock market, reddit like websites
+- `string` ( "vikash", 'kumar' )
+- `boolean` ( `true` / `false` )
+- `null` ( standalone value | dataType = `Object` )
+- `undefined` ( dataType )
+- `symbol` ( unique )
+
+We have a `typeof` method for investigation, Which allows us to see the data type of the value.<br/>
+
+```js
+console.log(typeof 198); // number
+```
+
+#### Data types of different values
+
+```js
+console.log(typeof "vikash"); // string
+console.log(typeof 187); // number
+console.log(typeof 198n); // bigint
+console.log(typeof true); // boolean
+console.log(typeof null); // object
+console.log(typeof undefined); // undefined
+
+console.log(typeof Object()); // object
+console.log(typeof Array()); // object
+console.log(typeof String()); // string
+console.log(typeof Number()); // number
+console.log(typeof function () {}); // functional object
+```
+
+<Callout type="idea" title="Know">
+
+A `symbol` in JavaScript is unique, immutable data type that is often used to create unique identifiers for properties on objects.
+
+Unlike `string`s, `symbol`s are not comparable by value, meaning two symbols created with the same description are not considered equal.
+
+```js
+const id = Symbol(12);
+
+const anotherId = Symbol(12);
+
+console.log(id === anotherId); // false
+```
+
+</Callout>
+
+### Conversions
+
+It is possible to convert data types in JavaScript.<br/>
+eg. `number` -> `string` | `string` -> `number` | `number` -> `boolean` | `string` -> `boolean` | `boolean` -> `string` | `boolean` -> `number`
+
+**Why we need conversion**?<br/>
+Most of the time browser returns a string value to user.<br/>
+Whenever we fetch some data from an API. ( eg. Weather API )
+
+Conversion will not become a problem if you know what will be the expected result after conversion.
+
+We have `Number()` for converting values in number.
+
+```js
+let score = "21";
+
+let scoreInNumber = Number(score);
+
+console.log(scoreInNumber); // 21
+console.log(typeof scoreInNumber); // number
+```
+
+**Conversion List of Number**
+
+| Value               | Converted Value |
+| :------------------ | :-------------- |
+| `Number`("21")      | 21              |
+| `Number`("21xyz")   | NaN             |
+| `Number`(null)      | 0               |
+| `Number`(undefined) | NaN             |
+| `Number`(true)      | 1               |
+| `Number`(false)     | 0               |
+| `Number({ })`       | NaN             |
+| `Number`([ ])       | 0               |
+
+<Callout title="Know" type="idea">
+JavaScript converts data type, but values may not certain.
+
+When JavaScript unable to convert the values into number, it returns a `NaN` ( Not a Number ).
+
+</Callout>
+
+We have a `Boolean()` for converting values in boolean.
+
+```js
+let isLoggedIn = 0;
+
+let booleanIsLoggedIn = Boolean(isLoggedIn);
+
+console.log(booleanIsLoggedIn); // false
+console.log(typeof booleanIsLoggedIn); // boolean
+```
+
+**Conversion List of Boolean**
+
+| Value                    | Converted Value |
+| :----------------------- | :-------------- |
+| `Boolean`(" ")           | false           |
+| `Boolean`("vikash")      | true            |
+| `Boolean`(1)             | true            |
+| `Boolean`(0)             | false           |
+| `Boolean`(null)          | false           |
+| `Boolean`(undefined)     | false           |
+| `Boolean({ })`           | true            |
+| `Boolean`([ ])           | true            |
+| `Boolean(function (){})` | true            |
+
+Similarly, We have `String()` for converting values in string.
+
+```js
+let myString = 2;
+
+let myStringValue = String(myString);
+
+console.log(myStringValue); // "2"
+console.log(typeof myStringValue); // string
+```
+
+**Conversion List of string**
+
+| Value               | Converted Value |
+| :------------------ | :-------------- |
+| `String`(2)         | "2"             |
+| `String`(null)      | "null"          |
+| `String`(undefined) | "undefined"     |
+| `String`(true)      | "true"          |
+| `String`(false)     | "false"         |
+
+**Here are some special cases**.<br/>
+When we try to convert datatype of an object
+
+```js
+let myString = {};
+
+let myStringValue = String(myString);
+
+console.log(myStringValue); // [object Object]
+console.log(typeof myStringValue); // string
+
+console.log(`Hello${myStringValue}World`); // Hello[object Object]World
+```
+
+When we try to convert datatype of an array
+
+```js
+let myString = [];
+
+let myStringValue = String(myString);
+
+console.log(myStringValue); //
+console.log(typeof myStringValue); // string
+
+console.log(`Hello${myStringValue}World`); // HelloWorld
+```
+
+### Operations
+
+Operations are used to manipulate data stored in a variable.
+
+```js
+let value = 3;
+let negValue = -value;
+
+console.log(negValue); // -3
+```
+
+We have many types of mathematical operations to perform on the variables.<br/>
+
+```js
+console.log(2 + 2); // 4
+console.log(2 - 2); // 0
+console.log(2 * 2); // 4
+console.log(2 ** 3); // 8
+console.log(2 / 2); // 1
+console.log(2 % 2); // 0
+```
+
+<Callout title='Note'>
+ Modulas ( `%` ) operator calculates the remainder after division.<br />
+ eg. `5 % 2 => 1`.
+
+Double astrik ( `**` ) operator calculates the exponential value.<br />
+eg. `3 ** 2 => 9`
+
+</Callout>
+
+**Addition operator with `string`s**
+
+```js
+let str1 = "hello";
+let str2 = " vikash";
+
+let str3 = str1 + str2;
+
+console.log(str3); // hello vikash
+```
+
+<Callout>`str1 - str2` not possible 😅</Callout>
+
+We have already talked about **explicit** conversion.<br/>
+
+```js
+let userId = "198";
+let userIdInNumber = Number(userId);
+
+console.log(userIdInNumber); // 198
+console.log(typeof userIdInNumber); // number
+```
+
+**Problems with implicit conversion**<br/>
+In implicit conversion `string`s are very powerful.
+
+```js
+console.log("1" + 2); // 12
+console.log(1 + "2"); // 12
+console.log("1" + "2"); // 12
+
+console.log(1 + "2" + 2); // 122
+console.log(1 + 2 + "2"); // 32
+```
+
+<Callout title="Know" type="idea">
+  Until a `string` datatype appears all the numbers are treated as `number`.
+  <br /> But once the expression get any `string` value all the rest numbers
+  will be treated as `string`.
+</Callout>
+
+**Writing mathematical expressions**<br/>
+In JavaScript it is complicated to predict the result of a messy expression.
+eg. `( 3 + 4 * 5 % 3 )`<br/>
+There is no any certainity in the above expression. Instead we can use more parenthesis for a more certain result.
+
+```js
+console.log(3 + ((4 * 5) % 3)); // Wrong approach to write expressions
+
+console.log((3 + 4 * 5) % 3); // More reliable approach to write expressions
+```
+
+Some more expressions are written as<br/>
+`+true` and `+""`
+
+```js
+console.log(+true); // 1  ( Prefer not to use in programming )
+console.log(+""); // 0  ( Prefer not to use in programming )
+```
+
+#### PostFix and PreFix operators
+
+PostFix and PreFix operators work on single value.
+
+```js
+let gameCounter = 10;
+
+console.log(++gameCounter); // 11
+console.log(gameCounter++); // 11
+```
+
+Here you are thinking that both the operators did the same work but they works differently.
+
+| Value: gameCounter = 10 | Current value | Passed value |
+| :---------------------- | :------------ | :----------- |
+| gameCounter             | 10            | 10           |
+| ++gameCounter           | 11            | 11           |
+| gameCounter++           | 11            | 12           |
+| ++gameCounter           | 13            | 13           |
+| gameCounter--           | 13            | 12           |
+| --gameCounter           | 11            | 11           |
+
+> We print only current values in the console
+
+### Comparisons
+
+Comparisons are used to compare between two values or expressions.<br/>
+Comparison operators return a **boolean** value ( `true`/`false`). Most of the logic of the programming based on comparison. In conditionals ( `if-else` ) and `loop`s.
+
+List of comparisons
+
+```js
+console.log(2 > 4); // false
+console.log(2 >= 4); // false
+console.log(2 < 4); // true
+console.log(2 <= 4); // true
+console.log(2 == 4); // false
+console.log(2 != 4); // true
+```
+
+Here is an example of bad comparing practice
+
+```js
+console.log("2" > 1); // true
+console.log("02" > 2); // true
+```
+
+<Callout type="warn">
+  Make sure you are comparing similar datatype variable so that your result may
+  not be unexpected.
+</Callout>
+
+Have a look on an special type of comparison with `null` 👀
+
+```js
+console.log(null > 0); // false
+console.log(null == 0); // false
+console.log(null >= 0); // true
+```
+
+An unexpected result will occur if we compare value with `null`.
+
+<Callout title="Know" type="idea">
+The reason is that an equality check `==` and comparisons `>` , `<` , `>=` , `<=` work differently
+
+Comparisons convert null to a number, treating it as 0 that's why <br />
+( `null >= 0` ) is `true` <br />
+( `null > 0` ) is `false`
+
+</Callout>
+
+Don't worry!<br/>
+Let's look the Comparison with `undefined`
+
+```js
+console.log(undefined == 0); // false
+console.log(undefined > 0); // false
+console.log(undefined < 0); // false
+```
+
+**Strict checking**<br/>
+JavaScript can compare between two different data type variable. Due to this functionality of JavaScript, we may face unexpected error.
+
+```js
+console.log("3" == 3); // true
+```
+
+In the above expression we are comparing an `string` data type with a `number` data type. Because traditional equlity check ( `==` ) only perform the comparison based on the value, Not data type.
+
+JavaScript should not proceed the comparison.
+To prevent this type of comparison we use strict checking.
+
+```js
+console.log("3" === 3); // false
+```
+
+Strict checking compare between not only values but also data type of the variables.
+
+**Thanks for reading! 💖**
