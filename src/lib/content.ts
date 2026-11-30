@@ -11,7 +11,7 @@ export type { Post, TocEntry, PostMetadata } from "./content-engine";
 // corpus in production; development reads edits on each new render.
 let publishedPosts: Promise<Post[]> | undefined;
 export const getPosts = cache(() => {
-  if (process.env.NODE_ENV === "production") return publishedPosts ??= loadPosts();
+  if (process.env.NODE_ENV === "production") return (publishedPosts ??= loadPosts());
   return loadPosts();
 });
 export async function getPost(slug: string) {

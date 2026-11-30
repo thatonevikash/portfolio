@@ -6,7 +6,7 @@ semantic CSS tokens. No blog proxy or separate frontend is required.
 
 ## Run locally
 
-Requires Node.js 20.9+ and npm.
+Requires Node.js 20.19+ (or 22.12+) and npm.
 
 ```sh
 npm ci
@@ -21,10 +21,27 @@ Production builds use two workers to reduce peak memory.
 ```sh
 npm run typecheck
 npm run lint
+npm run format:check
 npm test
 npm run build
 npm start
 ```
+
+Linting uses Oxlint with the supported rules migrated from Next.js Core Web Vitals
+and TypeScript. Run `npm run lint:fix` for automatic fixes. Native `no-unused-vars`
+checks unused imports and locals; unused arguments and caught errors are allowed,
+and names prefixed with `_` are ignored.
+
+Formatting uses Oxfmt. Run `npm run format` to format the repository, including
+articles. Generated output and the npm lockfile are excluded. Import groups retain
+the previous ordering, with alphabetical sorting within each group instead of
+line-length sorting. Named import/export and export-declaration line-length
+sorting are no longer enforced. Some ESLint rules have no native Oxlint equivalent,
+including `@next/next/no-location-assign-relative-destination`, React deprecation
+checks, and experimental `react/require-render-return`.
+
+VS Code recommends the Oxc extension for lint diagnostics, formatting on save,
+and automatic lint fixes on explicit saves.
 
 ## Routes
 
