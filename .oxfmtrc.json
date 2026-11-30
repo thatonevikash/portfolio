@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [".next/**", "out/**", "build/**", "next-env.d.ts", "package-lock.json"],
+  "printWidth": 100,
+  "sortPackageJson": false,
+  "sortImports": {
+    "order": "asc",
+    "ignoreCase": true,
+    "newlinesBetween": true,
+    "internalPattern": ["@/"],
+    "groups": [
+      "style",
+      "react-libs",
+      "next-libs",
+      "mui-libs",
+      ["builtin", "external"],
+      "type",
+      "internal-types",
+      "internal-lib",
+      "internal-hooks",
+      "internal-actions",
+      "internal-components",
+      "internal-auth",
+      "internal-routes",
+      "internal-theme",
+      "internal",
+      ["parent", "sibling", "index"],
+      "icons",
+      "unknown"
+    ],
+    "customGroups": [
+      { "groupName": "react-libs", "elementNamePattern": ["react"] },
+      { "groupName": "next-libs", "elementNamePattern": ["next", "next/**", "cookies-next"] },
+      { "groupName": "mui-libs", "elementNamePattern": ["@mui/**", "@emotion/**"] },
+      { "groupName": "icons", "elementNamePattern": ["lucide-react"] },
+      { "groupName": "internal-types", "elementNamePattern": ["@/types/**"] },
+      { "groupName": "internal-lib", "elementNamePattern": ["@/lib/**"] },
+      { "groupName": "internal-hooks", "elementNamePattern": ["@/hooks/**"] },
+      { "groupName": "internal-actions", "elementNamePattern": ["@/actions/**"] },
+      { "groupName": "internal-components", "elementNamePattern": ["@/components/**"] },
+      { "groupName": "internal-auth", "elementNamePattern": ["@/auth/**"] },
+      { "groupName": "internal-routes", "elementNamePattern": ["@/routes/**"] },
+      { "groupName": "internal-theme", "elementNamePattern": ["@/theme/**"] }
+    ]
+  }
+}
