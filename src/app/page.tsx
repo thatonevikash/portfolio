@@ -6,6 +6,8 @@ import { ProjectCard } from "@/components/project-card";
 
 import { clusterProjects } from "@/data/cluster-projects";
 
+import { ArrowUpRight, BookOpen, FileText } from "lucide-react";
+
 export default async function Home() {
   const posts = (await getPosts()).slice(0, 2);
   return (
@@ -14,18 +16,19 @@ export default async function Home() {
         <div>
           <p className="eyebrow">ENGINEER / BUILDER / OPEN SOURCE</p>
           <h1>
-            I build the tools
-            <br />I wish already existed<span className="accent">.</span>
+            I build the tools <br /> I wish already existed<span className="accent">.</span>
           </h1>
           <p className="hero-description">
-            I’m Vikash Kumar, a self-taught developer and co-founder of Quizforces. I build web
-            applications, make developer tools, and write about what I learn along the way.
+            I’m Vikash Kumar, co-founder of Quizforces.
+            <br /> I spend my days building web apps, tinkering with dev tools, and writing down
+            what I learn.
           </p>
           <div className="actions">
             <Link className="button primary" href="/cluster">
-              Explore projects
+              Explore
             </Link>
             <Link className="button" href="/blog">
+              <BookOpen size={14} strokeWidth={1.75} className="icon" aria-hidden="true" />
               Read the notes
             </Link>
           </div>
@@ -33,22 +36,19 @@ export default async function Home() {
         </div>
         <aside className="readme">
           <div className="panel-heading mono">
-            <span aria-hidden="true">▤ </span>README.md
+            <FileText size={14} strokeWidth={1.75} className="icon" aria-hidden="true" />
+            README.md
           </div>
           <div className="readme-body">
             <p className="mono muted"># a little about me</p>
-            <h2>
-              Practical problems.
-              <br />
-              Thoughtful solutions.
-            </h2>
+            <h2>Practical problems. Thoughtful solutions.</h2>
             <p>
-              Most days: Next.js, React, and TypeScript. On the side: open-source CLIs that make the
-              everyday work a little easier.
+              Most days: Next.js, React, and TypeScript. <br /> On the side: open-source CLIs that
+              make the everyday work a little easier.
             </p>
             <div className="readme-line">
               <span className="mono muted">focus</span>
-              <span>Frontend architecture</span>
+              <span>Web Architecture</span>
             </div>
             <div className="readme-line">
               <span className="mono muted">approach</span>
@@ -68,8 +68,7 @@ export default async function Home() {
           <div>
             <h3>Product engineering</h3>
             <p>
-              Building Quizforces, an interactive teaching platform. Working across frontend state,
-              editing experiences, and the details that make a product useful.
+              I’m building Quizforces, an interactive teaching platform. I spend my time wrestling with frontend state, crafting editing experiences, and sweating the details that make a product feel effortless.
             </p>
           </div>
           <div>
@@ -84,13 +83,13 @@ export default async function Home() {
       <section className="section">
         <div className="section-title">
           <div>
-            <p className="eyebrow">PINNED EXPLORATIONS</p>
+            <p className="eyebrow">FEATURED PROJECTS</p>
             <h2>From the cluster</h2>
           </div>
           <Link href="/cluster">View directory</Link>
         </div>
         <p className="section-note">
-          Sample project concepts for the directory. Live links will be added when available.
+          Open-source tools for GitHub profiles and everyday development workflows.
         </p>
         <div className="project-grid">
           {clusterProjects
@@ -134,6 +133,7 @@ export default async function Home() {
         </div>
         <Link className="button" href="/playground">
           Visit playground
+          <ArrowUpRight size={14} strokeWidth={1.75} className="icon" aria-hidden="true" />
         </Link>
       </section>
     </>

@@ -9,14 +9,8 @@ export const metadata: Metadata = {
 export default function Playground() {
   return (
     <section className="playground">
-      <div className="playground-symbol mono" aria-hidden="true">
-        [ &lt;/&gt; ]
-      </div>
-      <span className="badge">Work in progress</span>
-      <p className="eyebrow">THE PLAYGROUND</p>
       <h1>
-        Good things take
-        <br />a little tinkering<span className="accent">.</span>
+        Good things take a little tinkering<span className="accent">.</span>
       </h1>
       <p className="coming-soon">Coming Soon</p>
       <p className="playground-description">

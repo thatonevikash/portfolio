@@ -27,12 +27,12 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
   const posts = await getPosts();
   const index = posts.findIndex((item) => item.slug === post.slug);
-  const older = posts[index + 1];
-  const newer = posts[index - 1];
+  const prev = posts[index + 1];
+  const next = posts[index - 1];
   return (
     <>
       <Link className="back-link" href="/blog">
-        All writing
+        <span aria-hidden="true">&larr;</span> All writing
       </Link>
       <header className="article-heading">
         <p className="eyebrow">
@@ -82,18 +82,18 @@ export default async function PostPage({ params }: Props) {
       </div>
       <nav className="post-pagination" aria-label="Article navigation">
         <div>
-          {older && (
-            <Link href={`/blog/${older.slug}`}>
-              <span className="mono muted">Previous · older</span>
-              <strong>{older.title}</strong>
+          {prev && (
+            <Link href={`/blog/${prev.slug}`}>
+              <span className="mono muted">Previous</span>
+              <strong>{prev.title}</strong>
             </Link>
           )}
         </div>
         <div>
-          {newer && (
-            <Link href={`/blog/${newer.slug}`}>
-              <span className="mono muted">Next · newer</span>
-              <strong>{newer.title}</strong>
+          {next && (
+            <Link href={`/blog/${next.slug}`}>
+              <span className="mono muted">Next</span>
+              <strong>{next.title}</strong>
             </Link>
           )}
         </div>

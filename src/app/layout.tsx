@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { themeScript } from "@/lib/theme";
@@ -8,6 +9,9 @@ import { Navigation } from "@/components/navigation";
 import { ThemePicker } from "@/components/theme-picker";
 
 export const metadata: Metadata = {
+  icons: {
+    icon: { url: "/logo.svg", type: "image/svg+xml" },
+  },
   robots: process.env.CONTENT_PREVIEW === "true" ? { index: false, follow: false } : undefined,
   title: { default: "Vikash Kumar · Engineer & builder", template: "%s · Vikash Kumar" },
   description:
@@ -26,9 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <header className="site-header">
           <div className="shell header-inner">
             <Link className="brand" href="/" aria-label="Vikash Kumar home">
-              <span className="brand-mark" aria-hidden="true">
-                vk
-              </span>
+              <Image className="brand-mark" src="/logo.svg" alt="" width={36} height={36} />
               <span>
                 thatonevikash<span className="muted"> / personal</span>
               </span>
@@ -41,10 +43,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <footer className="shell site-footer">
-          <span>
-            Vikash Kumar <span className="muted">· Jamshedpur, India</span>
-          </span>
-          <span>Built with care, Next.js & TypeScript</span>
+          <span>Jamshedpur, India</span>
+          <span>Built by Vikash · © {new Date().getFullYear()}</span>
         </footer>
       </body>
     </html>

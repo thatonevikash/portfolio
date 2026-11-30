@@ -3,6 +3,9 @@
 import { useSyncExternalStore } from "react";
 
 import { type Theme, themeStorageKey as key } from "@/lib/theme";
+
+import { Monitor, Moon, Sun } from "lucide-react";
+
 const subscribe = (callback: () => void) => {
   const sync = (event: StorageEvent) => {
     if (event.key !== key && event.key !== null) return;
@@ -25,26 +28,33 @@ const snapshot = (): Theme => {
 export function ThemePicker() {
   const theme = useSyncExternalStore(subscribe, snapshot, () => "system" as Theme);
   return (
-    <label className="theme-picker">
-      <span>Theme</span>
-      <select
-        aria-label="Color theme"
-        value={theme}
-        onChange={(event) => {
-          const value = event.target.value as Theme;
-          document.documentElement.dataset.theme = value;
-          try {
-            localStorage.setItem(key, value);
-          } catch {
-            /* Theme still works without storage. */
-          }
-          window.dispatchEvent(new Event("theme-change"));
-        }}
-      >
-        <option value="system">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
-    </label>
+    <div className="theme-picker" role="group" aria-label="Color theme">
+      {(
+        [
+          ["system", Monitor],
+          ["light", Sun],
+          ["dark", Moon],
+        ] as const
+      ).map(([value, ThemeIcon]) => (
+        <button
+          key={value}
+          type="button"
+          aria-label={`${value[0].toUpperCase()}${value.slice(1)} theme`}
+          aria-pressed={theme === value}
+          title={`${value[0].toUpperCase()}${value.slice(1)} theme`}
+          onClick={() => {
+            document.documentElement.dataset.theme = value;
+            try {
+              localStorage.setItem(key, value);
+            } catch {
+              /* Theme still works without storage. */
+            }
+            window.dispatchEvent(new Event("theme-change"));
+          }}
+        >
+          <ThemeIcon size={14} strokeWidth={1.75} className="icon" aria-hidden="true" />
+        </button>
+      ))}
+    </div>
   );
 }
