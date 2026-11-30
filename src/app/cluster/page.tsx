@@ -6,25 +6,21 @@ import { clusterProjects } from "@/data/cluster-projects";
 
 export const metadata: Metadata = {
   title: "Cluster",
-  description: "A curated directory of project ideas, developer tools, and experiments.",
+  description: "Open-source developer tools and experiments by Vikash Kumar.",
 };
 export default function Cluster() {
   return (
     <>
       <header className="page-heading">
-        <p className="eyebrow">A SMALL CONSTELLATION OF IDEAS</p>
+        <p className="eyebrow">TOOLS / OPEN SOURCE / EXPERIMENTS</p>
         <h1>
           The cluster<span className="accent">.</span>
         </h1>
         <p>
-          Tools, applications, and experiments worth exploring.
-          <br />A home for the work in motion.
+          Developer tools and experiments I’m building. Explore the projects and their source on
+          GitHub.
         </p>
       </header>
-      <div className="notice">
-        Sample directory · Names, descriptions, and statuses below are illustrative. Repository and
-        demo links are pending; no popularity metrics are implied.
-      </div>
       <section className="section compact">
         <div className="section-title">
           <h2>Pinned / featured</h2>
@@ -40,8 +36,8 @@ export default function Cluster() {
       </section>
       <section className="section compact">
         <div className="section-title">
-          <h2>In the workshop</h2>
-          <span className="mono muted">Exploring & planned</span>
+          <h2>More projects</h2>
+          <span className="mono muted">Tools & experiments</span>
         </div>
         <div className="project-grid">
           {clusterProjects
